@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>一般拖延量表与拖延类型量表</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f7;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px 32px 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    h1, h2, h3 {
+      margin-top: 1.2em;
+      margin-bottom: 0.4em;
+    }
+    p {
+      margin: 0.3em 0;
+    }
+    .question-block {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .question-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 14px;
+    }
+    .options label {
+      white-space: nowrap;
+    }
+    .options input[type="radio"] {
+      margin-right: 4px;
+    }
+    .legend {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 15px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    button.primary {
+      background: #1f4ddd;
+      color: #ffffff;
+    }
+    button.secondary {
+      background: #eeeeee;
+      margin-left: 8px;
+    }
+    #result {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: #f0f7ff;
+      border: 1px solid #c9ddff;
+      display: none;
+      font-size: 14px;
+    }
+    #result h3 {
+      margin-top: 0;
+    }
+    #rawData {
+      width: 100%;
+      min-height: 130px;
+      margin-top: 8px;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #d0d0d0;
+      box-sizing: border-box;
+    }
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr 1fr;
+      gap: 4px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      align-items: center;
+    }
+    .type-grid div:nth-child(-n+3) {
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+    .low {
+      background: #e5f9f1;
+      color: #0b7a4b;
+    }
+    .mid {
+      background: #fff6e0;
+      color: #a66905;
+    }
+    .high {
+      background: #ffe5ea;
+      color: #b3261e;
+    }
+    @media (max-width: 720px) {
+      .container {
+        padding: 16px;
+      }
+      .type-grid {
+        grid-template-columns: 1.5fr 0.7fr 0.8fr;
+      }
+      .options {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>一般拖延量表与拖延类型量表（整合版）</h1>
+
+  <p class="legend">
+    本问卷用于了解你在日常学习与任务完成过程中的拖延情况，以及不同类型的拖延模式。
+  </p>
+  <p class="legend">
+    请根据你平时的真实情况作答，没有对错之分。
+  </p>
+
+  <h2>一、作答方式</h2>
+  <p>请根据每条陈述与你的实际情况有多符合，选择一项：</p>
+  <p>1＝非常不符合，2＝不太符合，3＝一般，4＝比较符合，5＝非常符合。</p>
+
+  <form id="scaleForm">
+    <h2>二、一般拖延量表（10 题简化版）</h2>
+
+    <div class="question-block">
+      <div class="question-title">1. 我经常说“明天再做”。</div>
+      <div class="options">
+        <label><input type="radio" name="g1" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g1" value="2">2 不太符合</label>
+        <label><input type="radio" name="g1" value="3">3 一般</label>
+        <label><input type="radio" name="g1" value="4">4 比较符合</label>
+        <label><input type="radio" name="g1" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">2. 我经常在做几天前就已经打算要做的事情。</div>
+      <div class="options">
+        <label><input type="radio" name="g2" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g2" value="2">2 不太符合</label>
+        <label><input type="radio" name="g2" value="3">3 一般</label>
+        <label><input type="radio" name="g2" value="4">4 比较符合</label>
+        <label><input type="radio" name="g2" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">3. 早晨到了起床时间，我总是马上就起来。（反向计分）</div>
+      <div class="options">
+        <label><input type="radio" name="g3" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g3" value="2">2 不太符合</label>
+        <label><input type="radio" name="g3" value="3">3 一般</label>
+        <label><input type="radio" name="g3" value="4">4 比较符合</label>
+        <label><input type="radio" name="g3" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">4. 我在要交作业/任务期限之前才完成它。</div>
+      <div class="options">
+        <label><input type="radio" name="g4" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g4" value="2">2 不太符合</label>
+        <label><input type="radio" name="g4" value="3">3 一般</label>
+        <label><input type="radio" name="g4" value="4">4 比较符合</label>
+        <label><input type="radio" name="g4" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">5. 在为最后期限做准备时，我经常浪费时间做其他事情。</div>
+      <div class="options">
+        <label><input type="radio" name="g5" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g5" value="2">2 不太符合</label>
+        <label><input type="radio" name="g5" value="3">3 一般</label>
+        <label><input type="radio" name="g5" value="4">4 比较符合</label>
+        <label><input type="radio" name="g5" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">6. 即使是非常简单、容易完成的工作，我也很少会选择很快做完。</div>
+      <div class="options">
+        <label><input type="radio" name="g6" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g6" value="2">2 不太符合</label>
+        <label><input type="radio" name="g6" value="3">3 一般</label>
+        <label><input type="radio" name="g6" value="4">4 比较符合</label>
+        <label><input type="radio" name="g6" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">7. 我总是推迟必须要做的工作/事情。</div>
+      <div class="options">
+        <label><input type="radio" name="g7" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g7" value="2">2 不太符合</label>
+        <label><input type="radio" name="g7" value="3">3 一般</label>
+        <label><input type="radio" name="g7" value="4">4 比较符合</label>
+        <label><input type="radio" name="g7" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">8. 我似乎总是到最后一刻才去选购生日或节日礼物。</div>
+      <div class="options">
+        <label><input type="radio" name="g8" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g8" value="2">2 不太符合</label>
+        <label><input type="radio" name="g8" value="3">3 一般</label>
+        <label><input type="radio" name="g8" value="4">4 比较符合</label>
+        <label><input type="radio" name="g8" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">9. 我通常会完成一天内计划好的所有事情。（反向计分）</div>
+      <div class="options">
+        <label><input type="radio" name="g9" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g9" value="2">2 不太符合</label>
+        <label><input type="radio" name="g9" value="3">3 一般</label>
+        <label><input type="radio" name="g9" value="4">4 比较符合</label>
+        <label><input type="radio" name="g9" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">10. 在晚上娱乐休闲之前，我通常会处理好必须完成的所有任务。（反向计分）</div>
+      <div class="options">
+        <label><input type="radio" name="g10" value="1">1 非常不符合</label>
+        <label><input type="radio" name="g10" value="2">2 不太符合</label>
+        <label><input type="radio" name="g10" value="3">3 一般</label>
+        <label><input type="radio" name="g10" value="4">4 比较符合</label>
+        <label><input type="radio" name="g10" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <h2>三、拖延类型量表（11 题）</h2>
+
+    <div class="question-block">
+      <div class="question-title">1. 完成任务的过程中，我总是不停地查看无关信息。</div>
+      <div class="options">
+        <label><input type="radio" name="t1" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t1" value="2">2 不太符合</label>
+        <label><input type="radio" name="t1" value="3">3 一般</label>
+        <label><input type="radio" name="t1" value="4">4 比较符合</label>
+        <label><input type="radio" name="t1" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">2. 如果不认可正在做的事情的价值或意义，那么我会懈怠。</div>
+      <div class="options">
+        <label><input type="radio" name="t2" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t2" value="2">2 不太符合</label>
+        <label><input type="radio" name="t2" value="3">3 一般</label>
+        <label><input type="radio" name="t2" value="4">4 比较符合</label>
+        <label><input type="radio" name="t2" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">3. 我完成任务的过程中难以集中注意力。</div>
+      <div class="options">
+        <label><input type="radio" name="t3" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t3" value="2">2 不太符合</label>
+        <label><input type="radio" name="t3" value="3">3 一般</label>
+        <label><input type="radio" name="t3" value="4">4 比较符合</label>
+        <label><input type="radio" name="t3" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">4. 如果缺乏内在动力，那我难以高效完成任务。</div>
+      <div class="options">
+        <label><input type="radio" name="t4" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t4" value="2">2 不太符合</label>
+        <label><input type="radio" name="t4" value="3">3 一般</label>
+        <label><input type="radio" name="t4" value="4">4 比较符合</label>
+        <label><input type="radio" name="t4" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">5. 相对于焦虑，拖到最后突击去完成任务让我更加兴奋。</div>
+      <div class="options">
+        <label><input type="radio" name="t5" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t5" value="2">2 不太符合</label>
+        <label><input type="radio" name="t5" value="3">3 一般</label>
+        <label><input type="radio" name="t5" value="4">4 比较符合</label>
+        <label><input type="radio" name="t5" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">6. 我做事时总是缺乏自我约束。</div>
+      <div class="options">
+        <label><input type="radio" name="t6" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t6" value="2">2 不太符合</label>
+        <label><input type="radio" name="t6" value="3">3 一般</label>
+        <label><input type="radio" name="t6" value="4">4 比较符合</label>
+        <label><input type="radio" name="t6" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">7. 拖到最后，比别人花更少时间完成同样的工作让我有成就感。</div>
+      <div class="options">
+        <label><input type="radio" name="t7" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t7" value="2">2 不太符合</label>
+        <label><input type="radio" name="t7" value="3">3 一般</label>
+        <label><input type="radio" name="t7" value="4">4 比较符合</label>
+        <label><input type="radio" name="t7" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">8. 在正式开始做任务之前，我常常花很多时间反复查资料，生怕漏掉重要信息。</div>
+      <div class="options">
+        <label><input type="radio" name="t8" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t8" value="2">2 不太符合</label>
+        <label><input type="radio" name="t8" value="3">3 一般</label>
+        <label><input type="radio" name="t8" value="4">4 比较符合</label>
+        <label><input type="radio" name="t8" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">9. 因为担心做得不够完美，我经常迟迟不敢真正动手开始。</div>
+      <div class="options">
+        <label><input type="radio" name="t9" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t9" value="2">2 不太符合</label>
+        <label><input type="radio" name="t9" value="3">3 一般</label>
+        <label><input type="radio" name="t9" value="4">4 比较符合</label>
+        <label><input type="radio" name="t9" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">10. 一想到任务很难，我就会先去做一些更简单、轻松的事情。</div>
+      <div class="options">
+        <label><input type="radio" name="t10" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t10" value="2">2 不太符合</label>
+        <label><input type="radio" name="t10" value="3">3 一般</label>
+        <label><input type="radio" name="t10" value="4">4 比较符合</label>
+        <label><input type="radio" name="t10" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question-title">11. 如果觉得一件事很可能失败，我会下意识地拖延开始的时间。</div>
+      <div class="options">
+        <label><input type="radio" name="t11" value="1">1 非常不符合</label>
+        <label><input type="radio" name="t11" value="2">2 不太符合</label>
+        <label><input type="radio" name="t11" value="3">3 一般</label>
+        <label><input type="radio" name="t11" value="4">4 比较符合</label>
+        <label><input type="radio" name="t11" value="5">5 非常符合</label>
+      </div>
+    </div>
+
+    <button type="submit" class="primary">计算结果</button>
+    <button type="reset" class="secondary" id="resetBtn">清空重填</button>
+  </form>
+
+  <div id="result">
+    <h3>结果概览</h3>
+    <div id="generalResult"></div>
+    <div id="typeResult"></div>
+
+    <h4 style="margin-top:16px;">可复制发送给研究者的「最终结果」</h4>
+    <p class="legend">下方为自动生成的总结文字，被试可以直接复制发送。</p>
+    <textarea id="rawData" readonly></textarea>
+    <button type="button" class="secondary" id="copyBtn">复制结果</button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('scaleForm');
+  const resultBox = document.getElementById('result');
+  const generalBox = document.getElementById('generalResult');
+  const typeBox = document.getElementById('typeResult');
+  const rawBox = document.getElementById('rawData');
+  const copyBtn = document.getElementById('copyBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  const generalNames = Array.from({ length: 10 }, (_, i) => 'g' + (i + 1));
+  const typeNames = Array.from({ length: 11 }, (_, i) => 't' + (i + 1));
+
+  function levelGeneral(score) {
+    if (score <= 20) {
+      return {
+        label: '较低',
+        cls: 'low',
+        text: '整体拖延倾向较弱，任务通常能够较及时完成。'
+      };
+    } else if (score <= 35) {
+      return {
+        label: '中等',
+        cls: 'mid',
+        text: '存在一定拖延行为，可能在压力大或不感兴趣的任务上表现更突出。'
+      };
+    } else {
+      return {
+        label: '较高',
+        cls: 'high',
+        text: '整体拖延倾向较强，可能在多个情境下频繁拖延，值得进一步关注。'
+      };
+    }
+  }
+
+  function levelType(value) {
+    if (value < 2.5) return { label: '低', cls: 'low' };
+    if (value < 3.5) return { label: '中等', cls: 'mid' };
+    return { label: '高', cls: 'high' };
+  }
+
+  function avg(arr) {
+    return arr.reduce((a, b) => a + b, 0) / arr.length;
+  }
+
+  function typeInterpretation(name, value, levelLabel) {
+    const v = value.toFixed(2);
+    if (name === '条理与专注缺失型') {
+      if (levelLabel === '高') {
+        return `条理与专注缺失型得分偏高（${v}），说明你在执行任务时容易分心、计划松散，自我约束感较弱。适合从「关掉无关提醒、设定固定专注时段、用番茄钟+任务拆解」这类具体工具入手，帮自己维持节奏。`;
+      } else if (levelLabel === '中等') {
+        return `条理与专注缺失型为中等水平（${v}），说明你具备一定专注能力，但在任务多或压力大时容易被手机、网页等打断。可以刻意安排每天几段「无打扰时间」，一次只做一件事情。`;
+      } else {
+        return `条理与专注缺失型得分较低（${v}），说明你的基本条理性和专注度较好，这一类型并不是主要的拖延来源。`;
+      }
+    }
+
+    if (name === '内在积极性缺失型') {
+      if (levelLabel === '高') {
+        return `内在积极性缺失型得分偏高（${v}），说明一旦觉得任务「没有意义」或「和自己关系不大」，你就很难启动或坚持。比较适合先搞清楚「这件事和我未来有什么关系」，把任务和自己的目标、兴趣、身份认同连接起来。`;
+      } else if (levelLabel === '中等') {
+        return `内在积极性缺失型为中等水平（${v}），说明你在有兴趣、有价值感的任务上比较愿意投入，但面对「看不出意义」的任务时更容易拖延。可以尝试给这类任务设定一个「最低投入版本」，先做 20% 的关键部分。`;
+      } else {
+        return `内在积极性缺失型得分较低（${v}），说明即使任务不算很有趣，你通常也能凭责任感或既定计划去推进。`;
+      }
+    }
+
+    if (name === '兴奋唤起与合理化型') {
+      if (levelLabel === '高') {
+        return `兴奋唤起与合理化型得分偏高（${v}），说明你习惯压线冲刺，用临时的兴奋感和时间压力把自己「逼出来」，同时也容易给自己找理由（比如「我临时表现更好」）。这在短期内有效，但容易带来熬夜、情绪波动和质量不稳定。建议把大截止日期拆成几次「小冲刺」，提前给自己制造适度压力。`;
+      } else if (levelLabel === '中等') {
+        return `兴奋唤起与合理化型为中等水平（${v}），说明你偶尔会用压线冲刺来推动自己，但还不算完全依赖这种方式。可以保留少量「冲刺感」，但在关键任务上提前设置两个时间点：一个「内部截止日」、一个正式截止日。`;
+      } else {
+        return `兴奋唤起与合理化型得分较低（${v}），说明你较少依赖压线冲刺来完成任务，更倾向于提前安排和稳步推进。`;
+      }
+    }
+
+    if (name === '过度谨慎型') {
+      if (levelLabel === '高') {
+        return `过度谨慎型得分偏高（${v}），说明你在开始任务前容易陷入「查不完的资料、改不完的计划」，担心遗漏重要信息或做得不够好，导致迟迟难以真正动手。可以给自己设定「资料上限」（比如查 30 分钟就必须动笔），以及「先完成一个粗糙版本」的规则。`;
+      } else if (levelLabel === '中等') {
+        return `过度谨慎型为中等水平（${v}），说明你在重要任务上会比较小心，有时会多花时间查资料或思考，但尚未形成严重阻碍。可以保留这种谨慎，同时给「第一版」设置更宽松的标准。`;
+      } else {
+        return `过度谨慎型得分较低（${v}），说明你一般不会因为过度查资料或完美主义而严重拖延，更倾向于先做再调整。`;
+      }
+    }
+
+    if (name === '困难回避型') {
+      if (levelLabel === '高') {
+        return `困难回避型得分偏高（${v}），说明一想到任务困难或可能失败，你就容易先去做更轻松、熟悉的事情，从而不断推迟真正关键的部分。对你来说，「把大任务拆成非常小的第一步」尤其重要，比如只先写一段、只先看一页，并允许自己「带着不确定也可以开始」。`;
+      } else if (levelLabel === '中等') {
+        return `困难回避型为中等水平（${v}），说明你在压力较大、难度较高的任务上会有一定回避，但通常还能在截止日前赶完。可以提前约好他人共同开始，或者为任务设置一个「陪跑环境」（自习室、图书馆等）。`;
+      } else {
+        return `困难回避型得分较低（${v}），说明你面对困难任务时仍有一定的直面能力，不太会因为害怕失败而长时间拖延。`;
+      }
+    }
+
+    return '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const answers = {};
+
+    for (const name of [...generalNames, ...typeNames]) {
+      const checked = document.querySelector('input[name="' + name + '"]:checked');
+      if (!checked) {
+        alert('请完成所有题目再提交。');
+        return;
+      }
+      answers[name] = parseInt(checked.value, 10);
+    }
+
+    // 一般拖延总分（含反向计分）
+    let generalScore = 0;
+    for (let i = 1; i <= 10; i++) {
+      const key = 'g' + i;
+      let v = answers[key];
+      if (i === 3 || i === 9 || i === 10) {
+        v = 6 - v; // 反向计分
+      }
+      generalScore += v;
+    }
+    const genLevel = levelGeneral(generalScore);
+
+    // 拖延类型（第1–11题）
+    const t = {};
+    for (let i = 1; i <= 11; i++) {
+      t[i] = answers['t' + i];
+    }
+
+    const totalDelayRelated = t[1] + t[2] + t[3] + t[4] + t[5] + t[6] + t[7] + t[8] + t[9] + t[10] + t[11];
+
+    const type_structFocus = avg([t[1], t[3], t[6]]); // 条理与专注缺失型
+    const type_intrinsic = avg([t[2], t[4]]);         // 内在积极性缺失型
+    const type_arousal = avg([t[5], t[7]]);           // 兴奋唤起与合理化型
+    const type_cautious = avg([t[8], t[9]]);          // 过度谨慎型
+    const type_avoid = avg([t[10], t[11]]);           // 困难回避型
+
+    const types = [
+      { name: '条理与专注缺失型', value: type_structFocus },
+      { name: '内在积极性缺失型', value: type_intrinsic },
+      { name: '兴奋唤起与合理化型', value: type_arousal },
+      { name: '过度谨慎型', value: type_cautious },
+      { name: '困难回避型', value: type_avoid }
+    ];
+
+    // 一般拖延结果展示
+    generalBox.innerHTML =
+      '<p><strong>一般拖延总分：</strong>' +
+      generalScore +
+      ' 分 <span class="badge ' +
+      genLevel.cls +
+      '">' +
+      genLevel.label +
+      '水平</span></p>' +
+      '<p>' +
+      genLevel.text +
+      '</p>';
+
+    // 各类型结果展示
+    let typeHtml = '<h4 style="margin-top:12px;">各拖延类型得分</h4>';
+    typeHtml += '<div class="type-grid">' +
+      '<div>类型</div><div>平均分</div><div>水平</div>';
+
+    const typeLevels = {};
+
+    types.forEach(d => {
+      const lev = levelType(d.value);
+      typeLevels[d.name] = lev.label;
+      typeHtml +=
+        '<div>' + d.name + '</div>' +
+        '<div>' + d.value.toFixed(2) + '</div>' +
+        '<div><span class="badge ' + lev.cls + '">' + lev.label + '</span></div>';
+    });
+
+    typeHtml += '</div>';
+
+    // 更具体的解释文字
+    typeHtml += '<div style="margin-top:12px;">';
+    types.forEach(d => {
+      const lev = typeLevels[d.name];
+      const line = typeInterpretation(d.name, d.value, lev);
+      typeHtml += '<p>' + line + '</p>';
+    });
+    typeHtml += '</div>';
+
+    typeBox.innerHTML = typeHtml;
+
+    // 生成给研究者的「最终结果」文本
+    const now = new Date();
+    const stamp = now.toISOString().slice(0, 19).replace('T', ' ');
+
+    let summary = '';
+    summary += '【填写时间】' + stamp + '\n';
+    summary += '【一般拖延】总分 ' + generalScore + ' 分，整体水平：' + genLevel.label + '。' + genLevel.text + '\n\n';
+    summary += '【拖延相关总分】第 1–11 题合计：' + totalDelayRelated + ' 分。\n\n';
+
+    summary += '【各拖延类型概况】\n';
+    types.forEach(d => {
+      const lev = typeLevels[d.name];
+      summary += '· ' + d.name + '：平均 ' + d.value.toFixed(2) + ' 分（' + lev + '水平）。\n';
+    });
+
+    summary += '\n【具体解释】\n';
+    types.forEach(d => {
+      const lev = typeLevels[d.name];
+      summary += '- ' + typeInterpretation(d.name, d.value, lev) + '\n';
+    });
+
+    rawBox.value = summary;
+
+    resultBox.style.display = 'block';
+    resultBox.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  copyBtn.addEventListener('click', function () {
+    rawBox.select();
+    try {
+      document.execCommand('copy');
+      alert('结果已复制，可以直接粘贴发送。');
+    } catch (e) {
+      alert('复制失败，可以手动选中后复制。');
+    }
+  });
+
+  resetBtn.addEventListener('click', function () {
+    resultBox.style.display = 'none';
+    rawBox.value = '';
+  });
+</script>
+</body>
+</html>
